@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Rostro - Reparación y Remodelación Residencial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: #FF6B35;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #1A936F;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2C3E50;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background-color: white;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .why-us-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            background: #f8f9fa;
+        }
+
+        .why-us-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .why-us-card img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+
+        /* Services */
+        .services {
+            background-color: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .service-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-content li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        .service-content li:before {
+            content: "✓ ";
+            color: #1A936F;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* Guarantees */
+        .guarantees {
+            background: linear-gradient(135deg, #2C3E50, #4A6582);
+            color: white;
+            text-align: center;
+        }
+
+        .guarantees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .guarantee-item {
+            padding: 2rem;
+        }
+
+        .guarantee-item h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact */
+        .contact {
+            background-color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+
+        .contact-item:hover {
+            background: #e9ecef;
+        }
+
+        .contact-item img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item a {
+            color: #2C3E50;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a:hover {
+            color: #FF6B35;
+        }
+
+        /* Social Media */
+        .social-media {
+            background-color: #2C3E50;
+            color: white;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-links a:hover {
+            background-color: white;
+            color: #2C3E50;
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1A252F;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SERVICIOS ROSTRO</h1>
+            <p>Reparación, Mantenimiento y Remodelación Residencial</p>
+            <div class="cta-buttons">
+                <a href="tel:3310032176" class="btn btn-primary">
+                    <span>📞</span> Llámanos Ahora
+                </a>
+                <a href="https://wa.me/523310032176" target="_blank" class="btn btn-secondary">
+                    <span>💬</span> WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                En Servicios Rostro nos especializamos en ofrecer soluciones integrales para tu hogar. Con años de experiencia en el sector, nuestro equipo de profesionales está comprometido con la excelencia y la satisfacción total de nuestros clientes.
+            </p>
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909123.png" alt="Experiencia">
+                    <h3>Años de Experiencia</h3>
+                    <p>Equipo profesional con amplio conocimiento en el sector</p>
+                </div>
+                <div class="why-us-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2910/2910765.png" alt="Compromiso">
+                    <h3>Excelencia Garantizada</h3>
+                    <p>Comprometidos con la satisfacción total de nuestros clientes</p>
+                </div>
+                <div class="why-us-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2913/2913106.png" alt="Profesionalismo">
+                    <h3>Profesionalismo</h3>
+                    <p>Desde pequeñas reparaciones hasta grandes remodelaciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://geselec-sac.com/wp-content/uploads/2024/09/instalacion-electricas-1024x683-1.webp" alt="Electricidad" class="service-image">
+                    <div class="service-content">
+                        <h3>🔌 Electricidad</h3>
+                        <ul>
+                            <li>Reparación e instalación de luces, interruptores, apagadores y conectores</li>
+                            <li>Instalación de apagadores inteligentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRErmjuhXpwBdEFI5wQVyzwYL23hhC8_eu9tg&s" alt="Fontanería" class="service-image">
+                    <div class="service-content">
+                        <h3>🔧 Fontanería</h3>
+                        <ul>
+                            <li>Reparación de fugas</li>
+                            <li>Cañerías tapadas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://www.cype.pe/wp-content/uploads/2024/01/ventajas-desventajas-de-albanileria-2-1.webp" alt="Albañilería" class="service-image">
+                    <div class="service-content">
+                        <h3>🧱 Albañilería</h3>
+                        <ul>
+                            <li>Trabajos de albañilería profesional</li>
+                            <li>Acabados de alta calidad</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://www.vitrohogar.com.mx/wp-content/uploads/2024/05/close-up-of-marble-textured-tiles-Recuperado.jpg_0003_builder-puts-the-tiles-on-the-floor-the-repair-600x450-1.jpg" alt="Pisos" class="service-image">
+                    <div class="service-content">
+                        <h3>🏠 Pisos</h3>
+                        <ul>
+                            <li>Instalación y reparación de pisos</li>
+                            <li>Diversos materiales y acabados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://lopcocontracting.com/wp-content/uploads/2021/11/lopco-difference-drywall-blueboard-001.jpg" class="service-image">
+                    <div class="service-content">
+                        <h3>🔲 Tablaroca</h3>
+                        <ul>
+                            <li>Instalación de tablaroca</li>
+                            <li>Acabados profesionales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE8sSewuauT-ttLjXYHby9V7w9NjEuckT_FA&s"alt="Impermeabilización" class="service-image">
+                    <div class="service-content">
+                        <h3>💧 Impermeabilización</h3>
+                        <ul>
+                            <li>Soluciones contra humedad</li>
+                            <li>Impermeabilización de techos y muros</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card" style="grid-column: span 2;">
+                    <img src="https://images.homify.com/v1500446887/p/photo/image/2131845/3deko_1117.jpg" alt="Remodelación" class="service-image">
+                    <div class="service-content">
+                        <h3>🛠️ Remodelación Completa</h3>
+                        <ul>
+                            <li>Remodelaciones integrales de tu hogar</li>
+                            <li>Gestión completa del proyecto</li>
+                            <li>Resultados que superan expectativas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantees -->
+    <section class="guarantees">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Nuestros Compromisos</h2>
+            <div class="guarantees-grid">
+                <div class="guarantee-item">
+                    <h3>🎯</h3>
+                    <h3>Trato Serio</h3>
+                    <p>Profesionalismo en cada proyecto</p>
+                </div>
+                <div class="guarantee-item">
+                    <h3>✅</h3>
+                    <h3>Trabajo Garantizado</h3>
+                    <p>Calidad asegurada en cada servicio</p>
+                </div>
+                <div class="guarantee-item">
+                    <h3>⭐</h3>
+                    <h3>Resultados Profesionales</h3>
+                    <p>Superamos tus expectativas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Contacta con Nosotros</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Teléfono">
+                    <h3>Teléfono</h3>
+                    <a href="tel:3310032176">331 003 2176</a>
+                </div>
+                <div class="contact-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/523310032176" target="_blank">331 003 2176</a>
+                </div>
+                <div class="contact-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+                    <h3>Email</h3>
+                    <a href="mailto:serviciosrostro@gmail.com">serviciosrostro@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="social-media">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Síguenos en Redes Sociales</h2>
+            <p>Conoce nuestros trabajos y mantente al tanto de nuestras promociones</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/rostro_reparaciones/" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z" fill="currentColor"/>
+                    </svg>
+                    Instagram
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61579648963593&locale=es_LA" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor"/>
+                    </svg>
+                    Facebook
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Servicios Rostro. Todos los derechos reservados.</p>
+            <p>Jesús Rostro López - Reparación, Mantenimiento y Remodelación Residencial</p>
+        </div>
+    </footer>
+</body>
+</html>
